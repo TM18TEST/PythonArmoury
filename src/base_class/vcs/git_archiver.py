@@ -122,6 +122,10 @@ class GitArchiver(JsonParser, ThreadPoolTaskExecutor):
             raise ValueError("Archive task list is empty.")
         logger.info("Successfully parse profile, archive task count: %d.", len(self._archive_tasks_param_list))
 
+    def is_need_archive(self, ident: str) -> bool:
+        logger.debug("Need archive by default, id: %s.", ident)
+        return True
+
     def _pre_init_repo(self, ident: str, dir_path: str, repo_url: str = None,
                        repo_username: str = None, repo_password: str = None) -> None:
         logger.debug("Do nothing in Pre-InitRepo step, id: %s, dir path: %s.", ident, dir_path)
@@ -181,6 +185,10 @@ class GitArchiver(JsonParser, ThreadPoolTaskExecutor):
             OSError: If the directory cannot be created.
             git.exc.GitError: If a Git operation fails.
         """
+        # Skip the machine which has been closed
+        if not self.is_need_archive(param.ident):
+            return 0
+
         # Initialize Git repository
         self._pre_init_repo(param.ident, param.dir_path)
         self._init_repo_with_retry(param)
