@@ -3,6 +3,7 @@
 """
 Description: General Gti Archiver Base Class.
 """
+import asyncio
 import sys
 import concurrent.futures
 from dataclasses import dataclass
@@ -224,7 +225,7 @@ class GitArchiver(JsonParser, ThreadPoolTaskExecutor):
     def _get_task_id(task_data: Any) -> str:
         return task_data.ident
 
-    def run(self) -> None:
+    async def run(self) -> None:
         # Run task(s) concurrently
         self.concurrent_run_tasks()
         logger.info("Git archive for all maps succeeded, archived num: %d.", len(self._archive_tasks_param_list))
@@ -233,6 +234,6 @@ class GitArchiver(JsonParser, ThreadPoolTaskExecutor):
 if __name__ == "__main__":
     logger.info("The program has been started.")
     archiver = GitArchiver()
-    archiver.run()
+    asyncio.run(archiver.run())
     logger.info("The program is about to exit.")
     sys.exit(0)

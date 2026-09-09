@@ -59,7 +59,7 @@ class AppDataBackup(DataBackup):
         if self.start_app():
             self._app_stopped = False
 
-    def run(self) -> str:
+    async def run(self) -> str:
         try:
             backup_path: str = super().run()
         except Exception:
