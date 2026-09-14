@@ -35,6 +35,11 @@ class JsonParser:
         Returns:
             Optional[str]: The path to the default profile if found, otherwise None.
         """
+        # Check current working directory for the profile
+        cur_dir_profile = os.path.join(os.getcwd(), default_profile_name)
+        if os.path.isfile(cur_dir_profile):
+            return cur_dir_profile
+
         # Check current directory for the profile
         current_dir_profile = os.path.join(FsUtil.get_current_dir(), default_profile_name)
         if os.path.isfile(current_dir_profile):
