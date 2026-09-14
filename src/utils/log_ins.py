@@ -10,8 +10,6 @@ import threading
 from datetime import datetime
 from typing import Optional
 
-from utils.fs.fs_util import FsUtil
-
 
 class LogUtil:
     LOG_FMT: str = "%(asctime)s - %(levelname)s - %(filename)s:%(lineno)d - Thread:%(thread)d - %(message)s"
@@ -22,7 +20,7 @@ class LogUtil:
     @staticmethod
     def _create_log_file() -> str:
         # logger
-        log_dir = os.path.join(FsUtil.get_current_dir(), "log")
+        log_dir = os.path.join(os.getcwd(), "log")
         log_file_name = datetime.now().strftime("%Y%m%d_%H%M%S") + ".log"
 
         log_dir = os.path.join(tempfile.gettempdir(), log_dir)
@@ -81,4 +79,5 @@ class LogUtil:
                 file_handler.setFormatter(formatter)
                 cls._logger.addHandler(cls.create_console_log_handle())
                 cls._logger.addHandler(file_handler)
+                cls._logger.info("Construct logger success, file path: %s", cls._log_file_path)
             return cls._logger
