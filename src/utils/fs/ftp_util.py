@@ -94,7 +94,7 @@ class FtpUtil:
 
 if __name__ == '__main__':
     print("Hello world!")
-    ftp_server = '10.106.160.185'
+    ftp_server = '10.106.160X185'
     ftp_username = 'arrayadm'
     ftp_password = 'Array@dm'
     ftp_directory = 'data'
